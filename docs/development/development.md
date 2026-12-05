@@ -21,7 +21,7 @@ ai-guardrails list-checks
 ai-guardrails check .
 ```
 
-CI runs the same pytest path via `rmkr-dev/gha-reusable-workflows` `python-ci@v0.4.0`.
+CI runs the same pytest path via `rmkr-dev/gha-reusable-workflows` `python-ci@v0.5.2`.
 
 ## Packs vs CLI
 
