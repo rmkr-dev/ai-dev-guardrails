@@ -68,10 +68,11 @@ PROFILE_NAMES = ("baseline", "api", "ops", "data", "security", "web", "full")
 
 
 def packs_for(profile: str) -> list[str] | None:
-    """Return pack paths for a named profile, or None if unknown.
+    """Return pack paths for a named profile, or None for ``full``.
 
     ``full`` returns None to signal ``install-packs.sh --profile full`` should
-    expand from the packs/ tree rather than a fixed list.
+    expand from the packs/ tree rather than a fixed list. Raises ``KeyError``
+    when ``profile`` is unknown.
     """
     if profile == "baseline":
         return list(BASELINE)

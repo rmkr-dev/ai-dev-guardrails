@@ -18,4 +18,4 @@ Install layout preserves `agents/` / `checklists/` / `prompts/` under the destin
 
 ## CI
 
-`python-ci@v0.4.0` via `rmkr-dev/gha-reusable-workflows`.
+`python-ci@v0.5.2` via `rmkr-dev/gha-reusable-workflows`.

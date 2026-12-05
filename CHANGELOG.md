@@ -26,6 +26,8 @@ All notable changes to **ai-dev-guardrails** are documented here.
 
 ### Changed
 
+- Fix `mypy --strict` type annotations on `_filter_results` in `src/ai_guardrails/cli.py` and align `packs_for()` docstring with its `KeyError` behavior for unknown profiles.
+- Align `docs/architecture/architecture.md`, `docs/development/development.md`, and `docs/references/examples.md` CI workflow references with `.github/workflows/ci.yml` (`python-ci@v0.5.2`).
 - Examples: prefer nested install script over flat `cp`; document `--quiet` / validator tips
 - profiles.md: document manifest `source:` / `categories:` and `--quiet`
 - Development docs: `QUIET=1`, check JSON `version`, `--fail-only`

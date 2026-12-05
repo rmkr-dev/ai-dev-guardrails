@@ -9,7 +9,7 @@ from pathlib import Path
 import click
 
 from ai_guardrails import __version__
-from ai_guardrails.checks import CHECK_SUMMARIES, DEFAULT_CHECKS, run_checks
+from ai_guardrails.checks import CHECK_SUMMARIES, DEFAULT_CHECKS, CheckResult, run_checks
 from ai_guardrails.profiles import PROFILE_NAMES, describe_profiles, packs_for
 
 
@@ -43,7 +43,11 @@ def _suggest_names(unknown: set[str], known: set[str]) -> str:
     return ", ".join(hints)
 
 
-def _filter_results(results, only: set[str] | None, skip: set[str] | None):
+def _filter_results(
+    results: list[CheckResult],
+    only: set[str] | None,
+    skip: set[str] | None,
+) -> list[CheckResult]:
     known = {r.name for r in results}
     if only is not None:
         unknown = only - known

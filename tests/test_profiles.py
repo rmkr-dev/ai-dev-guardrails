@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 
+import pytest
 from click.testing import CliRunner
 
 from ai_guardrails.cli import main
@@ -88,3 +89,9 @@ def test_cli_profiles_unknown_suggests() -> None:
     assert result.exit_code != 0
     assert "did you mean" in result.output
     assert "baseline" in result.output
+
+
+def test_packs_for_full_and_unknown() -> None:
+    assert packs_for("full") is None
+    with pytest.raises(KeyError):
+        packs_for("does-not-exist")
